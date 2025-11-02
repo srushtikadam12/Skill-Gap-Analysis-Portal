@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="form-container">
+  <h2>{{ job }} Skill Assessment</h2>
+  <p>Rate your skills from 0 to 100</p>
+  <form method="POST">
+    {% for skill, value in skills.items() %}
+      <div class="form-group">
+        <label>{{ skill }}</label>
+        <input type="number" name="{{ skill }}" min="0" max="100" required>
+      </div>
+    {% endfor %}
+    <button type="submit" class="btn">Submit</button>
+  </form>
+</div>
+{% endblock %}

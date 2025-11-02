@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+  <h1>Welcome to the Skill Gap Analysis Portal</h1>
+  <p>Select your dream job role to begin your assessment:</p>
+
+  <div class="job-cards">
+    {% for job in jobs %}
+      <div class="card">
+        <h3>{{ job }}</h3>
+        <p>Analyze your skills and find improvement areas for {{ job }}.</p>
+        <a href="{{ url_for('assessment', job=job) }}" class="btn">Start Assessment</a>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

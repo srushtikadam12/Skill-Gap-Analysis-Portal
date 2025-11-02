@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="result-container">
+  <h2>Result for {{ result.job }}</h2>
+
+  <div class="table-container">
+    <table>
+      <tr><th>Skill</th><th>Required</th><th>Your Score</th><th>Gap</th></tr>
+      {% for skill, data in result.gaps.items() %}
+      <tr>
+        <td>{{ skill }}</td>
+        <td>{{ data.required }}</td>
+        <td>{{ data.user }}</td>
+        <td>{{ data.gap }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+
+  <div class="recommendations">
+    <h3>Recommendations:</h3>
+    {% if result.recommendations %}
+      <ul>
+        {% for r in result.recommendations %}
+          <li>💡 {{ r }}</li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>🎉 Great job! You meet all the required skills.</p>
+    {% endif %}
+  </div>
+
+  <a href="{{ url_for('home') }}" class="btn">Go Back</a>
+</div>
+{% endblock %}
